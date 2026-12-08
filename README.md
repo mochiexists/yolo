@@ -14,6 +14,7 @@ Also installs shortcuts:
 | `ccy` | `claude --yolo` |
 | `cxy` | `codex --yolo` |
 | `ccxy` | `claudex --yolo` (only when `claudex` is installed) |
+| `agyy` | `agy --dangerously-skip-permissions` (only when Antigravity's `agy` is installed) |
 
 ## Install
 

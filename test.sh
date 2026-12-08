@@ -121,12 +121,13 @@ assert_contains "block has --dangerously-skip-permissions rewrite" "dangerously-
 assert_contains "block has __claude_yolo_inner fallback" "__claude_yolo_inner" "$ACTUAL_BLOCK"
 assert_contains "block has ccy alias" "alias ccy=" "$ACTUAL_BLOCK"
 assert_contains "block has cxy alias" "alias cxy=" "$ACTUAL_BLOCK"
+assert_contains "block has agyy alias" "alias agyy=" "$ACTUAL_BLOCK"
 assert_not_contains "block does not add cc alias (conflicts with /usr/bin/cc)" "alias cc=" "$ACTUAL_BLOCK"
 assert_not_contains "block does not add cx alias" "alias cx=" "$ACTUAL_BLOCK"
 
 # Verify line count is reasonable
 block_lines=$(echo "$ACTUAL_BLOCK" | wc -l | tr -d ' ')
-assert_eq "block has 30 lines" "30" "$block_lines"
+assert_eq "block has 35 lines" "35" "$block_lines"
 echo ""
 
 # ─────────────────────────────────────────────
@@ -159,6 +160,18 @@ ccy_def=$(zsh -c "source '$FAKE_HOME/.zshrc'; alias ccy" 2>&1)
 cxy_def=$(zsh -c "source '$FAKE_HOME/.zshrc'; alias cxy" 2>&1)
 assert_contains "ccy alias defined" "claude --yolo" "$ccy_def"
 assert_contains "cxy alias defined" "codex --yolo" "$cxy_def"
+
+# agyy: only when agy is on PATH, and it passes agy's own flag first.
+cat > "$FAKE_HOME/bin/agy" << 'FAKEBIN'
+#!/bin/sh
+echo "$@"
+FAKEBIN
+chmod +x "$FAKE_HOME/bin/agy"
+# eval: zsh parses a -c string whole, before the sourced alias exists.
+agyy_run=$(zsh -c "export PATH='$FAKE_HOME/bin:/usr/bin:/bin'; source '$FAKE_HOME/.zshrc'; eval 'agyy --verbose'" 2>&1 || true)
+assert_eq "agyy runs agy --dangerously-skip-permissions" "--dangerously-skip-permissions --verbose" "$agyy_run"
+no_agy=$(zsh -c "export PATH='/usr/bin:/bin'; source '$FAKE_HOME/.zshrc'; alias agyy" 2>&1 || true)
+assert_not_contains "no agyy alias without agy on PATH" "dangerously" "$no_agy"
 
 # Idempotent reinstall
 reinstall_output=$(sh "$SCRIPT_DIR/install.sh" 2>&1)

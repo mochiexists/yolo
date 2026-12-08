@@ -87,6 +87,22 @@ test.describe('ccy landing page', () => {
         await expect(page.locator('#statsYou.active')).toBeVisible({ timeout: 3000 });
     });
 
+    test('agyy mode: Antigravity brand, phrases, and the click cycle', async ({ page }) => {
+        await page.goto('/?agyy');
+        await expect(page).toHaveTitle('agyy');
+        await expect(page.locator('#brandH1')).toHaveText('agyy');
+
+        await page.locator('#statsYou').click();
+        await expect(page.locator('#termText')).toContainText('agy --dangerously-skip-permissions');
+
+        // Clicking the wordmark cycles on: claudex → antigravity → claude.
+        await page.goto('/?ccxy');
+        await page.locator('#brandH1').click();
+        await expect(page).toHaveURL(/\?agyy$/);
+        await page.locator('#brandH1').click();
+        await expect(page).toHaveTitle('ccy');
+    });
+
     test('pi mode: type pi three times, see strikethrough alternatives', async ({ page }) => {
         await page.goto('/?pi');
         await page.locator('#statsYou').click();

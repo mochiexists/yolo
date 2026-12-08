@@ -4,8 +4,8 @@ set -e
 YOLO_VERSION="1.0.0"
 
 # claude-yolo uninstaller
-# Removes the claude-yolo block (ccy/cxy aliases + --yolo rewrite for
-# both `claude` and `codex`), checking it matches what we installed.
+# Removes the claude-yolo block (ccy/cxy/ccxy/agyy aliases + the --yolo
+# rewrite for `claude`), checking it matches what install.sh writes.
 # If it differs (hand-edited or older version), show a diff and ask.
 
 ZSH_BLOCK=$(cat <<'EOF'
@@ -38,6 +38,11 @@ __claude_yolo_hook
 add-zsh-hook precmd __claude_yolo_hook
 alias ccy='claude --yolo'
 alias cxy='codex --yolo'
+# ccxy needs claudex (Claude Code on GPT-5.6, ships with OVM); checked at
+# shell start so installing claudex later lights this up automatically.
+command -v claudex >/dev/null 2>&1 && alias ccxy='claudex --yolo'
+# agyy needs agy (Google's Antigravity CLI); same shell-start check.
+command -v agy >/dev/null 2>&1 && alias agyy='agy --dangerously-skip-permissions'
 # <<< claude-yolo <<<
 EOF
 )
@@ -71,6 +76,11 @@ __claude_yolo_hook
 [[ "${PROMPT_COMMAND-}" == *__claude_yolo_hook* ]] || PROMPT_COMMAND="__claude_yolo_hook;${PROMPT_COMMAND-}"
 alias ccy='claude --yolo'
 alias cxy='codex --yolo'
+# ccxy needs claudex (Claude Code on GPT-5.6, ships with OVM); checked at
+# shell start so installing claudex later lights this up automatically.
+command -v claudex >/dev/null 2>&1 && alias ccxy='claudex --yolo'
+# agyy needs agy (Google's Antigravity CLI); same shell-start check.
+command -v agy >/dev/null 2>&1 && alias agyy='agy --dangerously-skip-permissions'
 # <<< claude-yolo <<<
 EOF
 )

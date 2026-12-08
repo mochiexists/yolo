@@ -11,6 +11,8 @@ YOLO_VERSION="1.1.0"
 #   cxy            →  codex  --yolo  (its sibling)
 #   ccxy           →  claudex --yolo (Claude Code on GPT-5.6 — only if
 #                     claudex is installed, e.g. via OVM)
+#   agyy           →  agy --dangerously-skip-permissions (Antigravity —
+#                     only if agy is installed)
 #
 # Survives other tools (e.g. terminal multiplexers) that redefine `claude()`
 # by using a precmd/PROMPT_COMMAND hook that re-wraps after clobbering.
@@ -48,6 +50,8 @@ alias cxy='codex --yolo'
 # ccxy needs claudex (Claude Code on GPT-5.6, ships with OVM); checked at
 # shell start so installing claudex later lights this up automatically.
 command -v claudex >/dev/null 2>&1 && alias ccxy='claudex --yolo'
+# agyy needs agy (Google's Antigravity CLI); same shell-start check.
+command -v agy >/dev/null 2>&1 && alias agyy='agy --dangerously-skip-permissions'
 # <<< claude-yolo <<<
 EOF
 )
@@ -84,6 +88,8 @@ alias cxy='codex --yolo'
 # ccxy needs claudex (Claude Code on GPT-5.6, ships with OVM); checked at
 # shell start so installing claudex later lights this up automatically.
 command -v claudex >/dev/null 2>&1 && alias ccxy='claudex --yolo'
+# agyy needs agy (Google's Antigravity CLI); same shell-start check.
+command -v agy >/dev/null 2>&1 && alias agyy='agy --dangerously-skip-permissions'
 # <<< claude-yolo <<<
 EOF
 )
@@ -202,4 +208,5 @@ echo "  Shortcuts:"
 echo "    ccy   →  claude --yolo"
 echo "    cxy   →  codex --yolo"
 echo "    ccxy  →  claudex --yolo (when claudex is installed)"
+echo "    agyy  →  agy --dangerously-skip-permissions (when agy is installed)"
 echo ""

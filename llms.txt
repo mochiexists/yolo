@@ -1,6 +1,6 @@
 # ccy — claude --yolo
 
-> A one-line shell wrapper that rewrites `claude --yolo` into `claude --dangerously-skip-permissions`, so you never have to type the long flag again. Also installs `ccy` (claude --yolo) and `cxy` (codex --yolo) as shortcuts.
+> A one-line shell wrapper that rewrites `claude --yolo` into `claude --dangerously-skip-permissions`, so you never have to type the long flag again. Also installs `ccy` (claude --yolo), `cxy` (codex --yolo), `ccxy` (claudex --yolo) and `agyy` (agy --dangerously-skip-permissions) as shortcuts.
 
 ## What it is
 
@@ -33,6 +33,8 @@ curl -fsSL https://mochiexists.com/yolo/uninstall.sh | sh
 
 - `ccy` — `claude --yolo`
 - `cxy` — `codex --yolo` (OpenAI Codex CLI)
+- `ccxy` — `claudex --yolo` (Claude Code on GPT-5.6, when claudex is installed)
+- `agyy` — `agy --dangerously-skip-permissions` (Google's Antigravity CLI, when agy is installed)
 - `pi` — two-character placeholder mode (for the typing test)
 
 ## License
